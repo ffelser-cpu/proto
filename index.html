@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Voithos360 Prototype</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <section class="auth-shell" id="auth-shell">
+      <div class="auth-brand-panel">
+        <div class="brand auth-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div>
+            <strong>Voithos360</strong>
+            <small>Patient care command center</small>
+          </div>
+        </div>
+        <h1>One place to prepare, ask, and follow through.</h1>
+        <p>Sign in to see your care plan, visit questions, cost estimates, and caregiver updates.</p>
+      </div>
+
+      <form class="auth-card" id="auth-form" novalidate>
+        <div>
+          <p class="eyebrow">Secure access</p>
+          <h2 id="auth-title">Log in</h2>
+          <p class="auth-copy" id="auth-copy">Enter your email and password to continue.</p>
+        </div>
+
+        <div class="auth-mode" role="tablist" aria-label="Authentication mode">
+          <button type="button" class="is-active" data-auth-mode="login">Log in</button>
+          <button type="button" data-auth-mode="signup">Create account</button>
+        </div>
+
+        <label class="auth-field">
+          Email
+          <input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required />
+        </label>
+
+        <label class="auth-field">
+          Password
+          <input id="auth-password" type="password" autocomplete="current-password" placeholder="Enter password" required />
+        </label>
+
+        <ul class="password-rules" id="password-rules" aria-label="Password requirements">
+          <li data-rule="length">At least 8 characters</li>
+          <li data-rule="number">At least 1 number</li>
+          <li data-rule="special">At least 1 special character</li>
+        </ul>
+
+        <p class="auth-error" id="auth-error" role="alert"></p>
+        <button class="primary-action auth-submit" type="submit" id="auth-submit">Log in</button>
+      </form>
+    </section>
+
+    <section class="consent-shell is-auth-hidden" id="consent-shell">
+      <div class="consent-card">
+        <div class="consent-header">
+          <div>
+            <p class="eyebrow">Required consent</p>
+            <h1>Review how Voithos360 may use your information</h1>
+          </div>
+          <button class="ghost-action" id="consent-logout-btn">Use a different account</button>
+        </div>
+
+        <div class="consent-grid">
+          <label class="consent-panel consent-choice">
+            <span class="consent-choice-header">
+              <input type="checkbox" id="data-consent" />
+              <span>
+                <strong>General data rights and usage</strong>
+                <small>Required</small>
+              </span>
+            </span>
+            <p>
+              I allow Voithos360 to collect and use the information I enter, connect, upload, or approve so it can organize my care, prepare visit questions, estimate costs, send reminders, and share updates with people I choose.
+            </p>
+            <ul>
+              <li>I can review, correct, download, or ask to delete my account information, subject to legal and safety requirements.</li>
+              <li>Voithos360 may use de-identified or aggregated information to improve the product and care coordination features.</li>
+              <li>Voithos360 will not sell my personal health information.</li>
+            </ul>
+          </label>
+
+          <label class="consent-panel consent-choice">
+            <span class="consent-choice-header">
+              <input type="checkbox" id="hipaa-consent" />
+              <span>
+                <strong>HIPAA authorization</strong>
+                <small>Required</small>
+              </span>
+            </span>
+            <p>
+              I authorize my health care providers, health plans, pharmacies, labs, and patient portals to share my health information with Voithos360 for care coordination and patient advocacy.
+            </p>
+            <ul>
+              <li>Information may include diagnoses, medications, labs, visit notes, referrals, insurance benefits, claims, and cost information.</li>
+              <li>This authorization lasts until I revoke it or close my account.</li>
+              <li>I may revoke this authorization in writing or through account settings, but Voithos360 may keep information already used to provide services or meet legal obligations.</li>
+              <li>My treatment, payment, enrollment, or benefit eligibility is not conditioned on signing this authorization.</li>
+            </ul>
+          </label>
+        </div>
+
+        <p class="auth-error" id="consent-error" role="alert"></p>
+        <button class="primary-action consent-submit" id="continue-to-app-btn" disabled>Continue to Voithos360</button>
+        <p class="consent-note">Prototype language only. Production consent text should be reviewed by legal and compliance counsel.</p>
+      </div>
+    </section>
+
+    <section class="intake-shell is-auth-hidden" id="intake-shell">
+      <form class="intake-card" id="intake-form" novalidate>
+        <div class="consent-header">
+          <div>
+            <p class="eyebrow">Patient intake</p>
+            <h1>Tell us who this care profile is for</h1>
+          </div>
+          <button class="ghost-action" type="button" id="intake-logout-btn">Use a different account</button>
+        </div>
+
+        <div class="intake-grid">
+          <label class="auth-field">
+            First name
+            <input id="intake-first-name" type="text" autocomplete="given-name" required />
+          </label>
+          <label class="auth-field">
+            Last name
+            <input id="intake-last-name" type="text" autocomplete="family-name" required />
+          </label>
+          <label class="auth-field">
+            Date of birth
+            <input id="intake-dob" type="date" autocomplete="bday" required />
+          </label>
+          <label class="auth-field">
+            ZIP code
+            <input id="intake-zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required />
+          </label>
+          <label class="auth-field">
+            Email
+            <input id="intake-email" type="email" autocomplete="email" required />
+          </label>
+          <label class="auth-field">
+            Caregiver name <span class="optional-label">Optional</span>
+            <input id="intake-caregiver" type="text" autocomplete="name" />
+          </label>
+          <label class="auth-field">
+            Provider name <span class="optional-label">Optional</span>
+            <input id="intake-provider" type="text" autocomplete="name" />
+          </label>
+        </div>
+
+        <section class="insurance-upload">
+          <div>
+            <p class="eyebrow">Insurance card</p>
+            <h2>Upload or photograph your insurance card</h2>
+            <p>Use your phone camera to take a photo, or choose an existing image from your device.</p>
+          </div>
+          <label class="insurance-upload-target">
+            <span id="insurance-upload-label">Tap to add insurance card photo</span>
+            <small>Optional for prototype</small>
+            <input id="intake-insurance-card" type="file" accept="image/*" capture="environment" />
+          </label>
+        </section>
+
+        <p class="auth-error" id="intake-error" role="alert"></p>
+        <button class="primary-action consent-submit" type="submit">Complete intake</button>
+      </form>
+    </section>
+
+    <div class="app-shell is-auth-hidden" id="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div>
+            <strong>Voithos360</strong>
+            <small>Care command center</small>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item is-active" data-view="overview">
+            <span class="icon">⌂</span>
+            Overview
+          </button>
+          <button class="nav-item" data-view="records">
+            <span class="icon">▤</span>
+            Records
+          </button>
+          <button class="nav-item" data-view="visit">
+            <span class="icon">◉</span>
+            Visit Copilot
+          </button>
+          <button class="nav-item" data-view="benefits">
+            <span class="icon">$</span>
+            Benefits
+          </button>
+          <button class="nav-item" data-view="advocacy">
+            <span class="icon">?</span>
+            Advocacy
+          </button>
+          <button class="nav-item" data-view="caregivers">
+            <span class="icon">◇</span>
+            Caregivers
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          HIPAA-ready audit trail
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <label class="compact-patient-switcher" title="Change patient">
+            <span>Patient</span>
+            <select id="patient-select" aria-label="Patient">
+              <option value="jen">Jen Morgan</option>
+              <option value="robert">Robert Cruz</option>
+              <option value="kelso">Robert Kelso</option>
+            </select>
+            <small>for prototype only</small>
+          </label>
+          <div class="topbar-actions">
+            <button class="icon-action" id="settings-btn" aria-label="Open settings">☰</button>
+            <button class="ghost-action" id="logout-btn">Log out</button>
+            <button class="primary-action" id="start-visit-btn">Start visit mode</button>
+          </div>
+        </header>
+
+        <section class="settings-panel is-auth-hidden" id="settings-panel" aria-label="Settings">
+          <form class="settings-card" id="settings-form" novalidate>
+            <div class="settings-header">
+              <div>
+                <p class="eyebrow">Settings</p>
+                <h2>Update your information</h2>
+              </div>
+              <button class="icon-action" type="button" id="close-settings-btn" aria-label="Close settings">×</button>
+            </div>
+
+            <div class="intake-grid">
+              <label class="auth-field">
+                First name
+                <input id="settings-first-name" type="text" autocomplete="given-name" required />
+              </label>
+              <label class="auth-field">
+                Last name
+                <input id="settings-last-name" type="text" autocomplete="family-name" required />
+              </label>
+              <label class="auth-field">
+                Date of birth
+                <input id="settings-dob" type="date" autocomplete="bday" required />
+              </label>
+              <label class="auth-field">
+                ZIP code
+                <input id="settings-zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required />
+              </label>
+              <label class="auth-field">
+                Email
+                <input id="settings-email" type="email" autocomplete="email" required />
+              </label>
+              <label class="auth-field">
+                Caregiver name <span class="optional-label">Optional</span>
+                <input id="settings-caregiver" type="text" autocomplete="name" />
+              </label>
+            </div>
+
+            <section class="provider-settings">
+              <div class="provider-settings-header">
+                <div>
+                  <p class="eyebrow">Providers</p>
+                  <h2>Your provider list</h2>
+                  <p>Name, specialty, organization, phone, and source are filled from connected EHR records when available. You can edit details or add a provider if one is missing.</p>
+                </div>
+                <button class="ghost-action" type="button" id="add-provider-btn">Add provider</button>
+              </div>
+              <div class="provider-list" id="settings-provider-list"></div>
+            </section>
+
+            <section class="insurance-upload">
+              <div>
+                <p class="eyebrow">Insurance card</p>
+                <h2>Upload a new insurance card</h2>
+                <p>Use your phone camera or choose a new image from your device.</p>
+              </div>
+              <label class="insurance-upload-target">
+                <span id="settings-insurance-label">No new insurance card selected</span>
+                <small>Optional</small>
+                <input id="settings-insurance-card" type="file" accept="image/*" capture="environment" />
+              </label>
+            </section>
+
+            <p class="auth-error" id="settings-error" role="alert"></p>
+            <p class="settings-success" id="settings-success" role="status"></p>
+            <button class="primary-action consent-submit" type="submit">Save settings</button>
+          </form>
+        </section>
+
+        <section id="view-overview" class="view is-visible" aria-label="Overview">
+          <section class="patient-banner">
+            <div class="patient-summary">
+              <div class="summary-heading">
+                <h2 id="patient-name">Jen Morgan</h2>
+                <span id="risk-chip" class="chip chip-coral">High coordination load</span>
+              </div>
+              <p id="patient-context">
+                34 y/o with T2DM, breast cancer post-lumpectomy, POTS, chronic anemia, elevated liver enzymes, and urgent specialist referrals.
+              </p>
+            </div>
+            <div class="banner-metrics" aria-label="Care metrics">
+              <button class="metric-link" type="button" data-metric-target="actions">
+                <strong id="open-actions">8</strong>
+                <span>open actions</span>
+              </button>
+              <button class="metric-link" type="button" data-metric-target="health-gaps">
+                <strong id="care-gaps">3</strong>
+                <span>health gaps</span>
+              </button>
+              <div>
+                <strong id="next-visit">2d</strong>
+                <span>next appointment</span>
+              </div>
+            </div>
+          </section>
+          <div class="overview-grid">
+            <section class="module action-module">
+              <div class="module-header">
+                <div>
+                  <p class="eyebrow">Agentic pathway</p>
+                  <h2>Next best actions</h2>
+                </div>
+                <button class="ghost-action" id="complete-top-action">Complete top action</button>
+              </div>
+              <div id="action-list" class="action-list"></div>
+            </section>
+
+            <section class="module">
+              <div class="module-header">
+                <div>
+                  <p class="eyebrow">Your health story</p>
+                  <h2>What happened recently</h2>
+                </div>
+                <div class="segmented" role="tablist" aria-label="Timeline filter">
+                  <button class="is-active" data-filter="all">All</button>
+                  <button data-filter="clinical">Clinical</button>
+                  <button data-filter="financial">Financial</button>
+                </div>
+              </div>
+              <div id="timeline" class="timeline"></div>
+            </section>
+
+            <section class="module command-map">
+              <div class="module-header">
+                <div>
+                  <p class="eyebrow">Orchestration map</p>
+                  <h2>How Voithos360 is coordinating</h2>
+                </div>
+              </div>
+              <div class="coordination-diagram" aria-label="Coordination diagram">
+                <div class="node node-input">Portals<br /><span>labs, scans, meds</span></div>
+                <div class="node node-core">AI Health Advocate<br /><span>detects, prompts, acts</span></div>
+                <div class="node node-output">Care team<br /><span>providers + caregiver</span></div>
+              </div>
+            </section>
+
+            <section class="module">
+              <div class="module-header">
+                <div>
+                  <p class="eyebrow">ROI signals</p>
+                  <h2>Measurable impact</h2>
+                </div>
+              </div>
+              <div class="roi-list">
+                <div><strong>2</strong><span>avoidable delays flagged</span></div>
+                <div><strong>$480</strong><span>estimated cost exposure clarified</span></div>
+                <div><strong>4</strong><span>caregiver updates sent</span></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="view-records" class="view" aria-label="Records">
+          <div class="two-column">
+            <section class="module">
+              <div class="module-header">
+                <div>
+                  <p class="eyebrow">Record aggregation</p>
+                  <h2>Unified patient profile</h2>
+                </div>
+              </div>
+              <div id="record-sources" class="source-list"></div>
+            </section>
+            <section class="module">
+              <div class="module-header">
+                <div>
+                  <p class="eyebrow">Health gaps</p>
+                  <h2>Things to ask about</h2>
+                </div>
+              </div>
+              <div id="gap-list" class="gap-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="view-visit" class="view" aria-label="Visit Copilot">
+          <div class="visit-layout">
+            <section class="module listening-panel">
+              <div class="module-header">
+                <div>
+                  <p class="eyebrow">Ambient visit support</p>
+                  <h2>Live visit copilot</h2>
+                </div>
+                <div class="listening-actions">
+                  <span id="listening-state" class="chip chip-muted">Paused</span>
+                  <button class="primary-action" id="toggle-listening">Begin listening</button>
+                </div>
+              </div>
+              <div class="transcript-box" id="transcript-box">
+                <p><strong>Provider:</strong> We should evaluate the anemia and liver enzymes before changing diabetes therapy.</p>
+                <p><strong>Voithos360:</strong> Ask whether hematology and GI referrals should be parallel, and which labs must be repeated first.</p>
+              </div>
+            </section>
+            <section class="module">
+              <div class="module-header">
+                <div>
+                  <p class="eyebrow">Decision support</p>
+                  <h2>Questions to ask</h2>
+                </div>
+              </div>
+              <div id="question-list" class="question-list"></div>
+              <div class="question-footer">
+                <button class="ghost-action" id="add-question">Suggest another question</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="view-benefits" class="view" aria-label="Benefits">
+          <div class="benefits-layout">
+            <section class="module estimator">
+              <div class="module-header">
+                <div>
+                  <p class="eyebrow">Pre-visit financial clarity</p>
+                  <h2>Cost estimator</h2>
+                </div>
+              </div>
+              <div class="form-grid">
+                <label>
+                  Service
+                  <select id="service-select">
+                    <option value="hematology">Hematology visit</option>
+                    <option value="gi">GI specialist visit</option>
+                    <option value="labs">Repeat iron and liver labs</option>
+                  </select>
+                </label>
+                <label>
+                  Network
+                  <select id="network-select">
+                    <option value="in">In network</option>
+                    <option value="out">Out of network</option>
+                  </select>
+                </label>
+              </div>
+              <div class="estimate-result">
+                <span>Estimated patient responsibility</span>
+                <strong id="estimate-value">$90-$160</strong>
+              </div>
+            </section>
+            <section class="module">
+              <div class="module-header">
+                <div>
+                  <p class="eyebrow">Coverage guidance</p>
+                  <h2>Insurance advocate</h2>
+                </div>
+                <button
+                  class="ghost-action"
+                  type="button"
+                  data-advocacy-context="insurance"
+                  data-advocacy-type="Insurance or billing"
+                  data-advocacy-urgency="This week"
+                  data-advocacy-description="I need help understanding what insurance may cover, what may need approval, and how to avoid out-of-network costs."
+                  data-advocacy-involved="Insurance company, provider office, preferred lab"
+                >
+                  Get help with insurance
+                </button>
+              </div>
+              <div class="coverage-list">
+                <div><span class="status-dot"></span> Prior authorization not expected for initial consult.</div>
+                <div><span class="status-dot amber"></span> Labs should be routed through preferred lab partner.</div>
+                <div><span class="status-dot coral"></span> Out-of-network GI estimate exceeds current deductible exposure.</div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="view-advocacy" class="view" aria-label="Care Advocacy">
+          <div class="advocacy-layout">
+            <section class="module advocacy-form-module">
+              <div class="module-header">
+                <div>
+                  <p class="eyebrow">Care advocacy</p>
+                  <h2>What can we help untangle?</h2>
+                </div>
+                <button class="ghost-action" type="button" id="clear-advocacy-form">Clear form</button>
+              </div>
+              <p class="module-intro">
+                Tell Voithos360 what you need help with. The form can start from an action, health gap, visit question, or insurance concern.
+              </p>
+              <form id="advocacy-form" class="advocacy-form" novalidate>
+                <div class="form-grid">
+                  <label>
+                    What do you need help with?
+                    <select id="advocacy-type" required>
+                      <option value="">Choose a request type</option>
+                      <option>Scheduling or referral</option>
+                      <option>Insurance or billing</option>
+                      <option>Medication refill or prior authorization</option>
+                      <option>Getting test results or records</option>
+                      <option>Preparing for an upcoming visit</option>
+                      <option>Finding an in-network provider</option>
+                      <option>Something else</option>
+                    </select>
+                  </label>
+                  <label>
+                    How urgent is this?
+                    <select id="advocacy-urgency" required>
+                      <option value="">Choose urgency</option>
+                      <option>Today or tomorrow</option>
+                      <option>This week</option>
+                      <option>Before my next appointment</option>
+                      <option>Not urgent, but I need help</option>
+                    </select>
+                  </label>
+                </div>
+                <label>
+                  Briefly describe the issue
+                  <textarea id="advocacy-description" rows="5" placeholder="Example: My doctor referred me to a specialist, but I do not know who to call or whether insurance will cover it." required></textarea>
+                </label>
+                <div class="form-grid">
+                  <label>
+                    Who is involved?
+                    <input id="advocacy-involved" type="text" placeholder="Provider, clinic, insurance, pharmacy, caregiver" />
+                  </label>
+                  <label>
+                    Related date
+                    <input id="advocacy-date" type="date" />
+                  </label>
+                </div>
+                <div class="form-grid">
+                  <label>
+                    Preferred contact method
+                    <select id="advocacy-contact" required>
+                      <option>Email</option>
+                      <option>Phone</option>
+                      <option>Text</option>
+                      <option>Caregiver contact</option>
+                    </select>
+                  </label>
+                  <label class="advocacy-upload">
+                    Upload document or photo <span class="optional-label">Optional</span>
+                    <span id="advocacy-upload-label">No file selected</span>
+                    <input id="advocacy-file" type="file" accept="image/*,.pdf" capture="environment" />
+                  </label>
+                </div>
+                <label class="advocacy-consent">
+                  <input id="advocacy-consent" type="checkbox" required />
+                  I authorize Voithos360 to review the information I provide and help coordinate this care request.
+                </label>
+                <p class="auth-error" id="advocacy-error" role="alert"></p>
+                <p class="settings-success" id="advocacy-success" role="status"></p>
+                <button class="primary-action consent-submit" type="submit">Submit advocacy request</button>
+              </form>
+            </section>
+            <section class="module">
+              <div class="module-header">
+                <div>
+                  <p class="eyebrow">Request status</p>
+                  <h2>Open advocacy requests</h2>
+                </div>
+              </div>
+              <div id="advocacy-request-list" class="advocacy-request-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="view-caregivers" class="view" aria-label="Caregivers">
+          <div class="two-column">
+            <section class="module">
+              <div class="module-header">
+                <div>
+                  <p class="eyebrow">Multi-stakeholder layer</p>
+                  <h2>Caregiver updates</h2>
+                </div>
+                <button class="ghost-action" id="send-update">Send update</button>
+              </div>
+              <div id="caregiver-feed" class="caregiver-feed"></div>
+            </section>
+            <section class="module">
+              <div class="module-header">
+                <div>
+                  <p class="eyebrow">Access control</p>
+                  <h2>Shared permissions</h2>
+                </div>
+              </div>
+              <p class="permission-note" id="caregiver-access-note">No intake caregiver has been added for this account.</p>
+              <div class="permissions">
+                <label><input type="checkbox" checked /> Appointment reminders</label>
+                <label><input type="checkbox" checked /> Cost estimates</label>
+                <label><input type="checkbox" /> Full clinical notes</label>
+                <label><input type="checkbox" checked /> Emergency escalation</label>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
